@@ -69,12 +69,19 @@ class ViewController: UITableViewController {
         if isPossible(word: lowerAnswer) {
             if isOriginal(word: lowerAnswer) {
                 if isReal(word: lowerAnswer) {
-                    usedWords.insert(answer, at: 0)
+                    // Challenge 1: Word less than 3 chars
+                    if answer.count < 3 {
+                        errorTitle = "Word too short"
+                        errorMessage = "Make a bigger word next time!"
+                    }
+                    else {
+                        usedWords.insert(answer, at: 0)
 
-                    let indexPath = IndexPath(row: 0, section: 0)
-                    tableView.insertRows(at: [indexPath], with: .automatic)
+                        let indexPath = IndexPath(row: 0, section: 0)
+                        tableView.insertRows(at: [indexPath], with: .automatic)
 
-                    return
+                        return
+                    }
                 } else {
                     errorTitle = "Word not recognized"
                     errorMessage = "You can't just make up words, you know!"
